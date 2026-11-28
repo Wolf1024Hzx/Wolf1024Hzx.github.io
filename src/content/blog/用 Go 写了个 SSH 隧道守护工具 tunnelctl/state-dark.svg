@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 859.2059999999999 901.9999999999999" width="859.2059999999999" height="901.9999999999999" style="--bg:#1b1a18;--fg:#e9e6e0;--line:#7a746a;--muted:#a49e94;--surface:#262421;--border:#46423b;--accent:#dd9257;background:var(--bg)">
+<style>
+  text { font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="_start" data-to="Unbound" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="进程启动" points="543.7778000000001,68 543.7778000000001,184.3" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Unbound" data-to="Unbound" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="绑定失败，退避后重试" points="465.00480000000005,196.60000000000002 455.00480000000005,196.60000000000002 455.00480000000005,208.89999999999998 465.00480000000005,208.89999999999998" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Unbound" data-to="Listening" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="local_bind 绑定成功" points="517.5201333333334,221.2 517.5201333333334,257.2 418.23025,257.2 418.23025000000007,337.5" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Listening" data-to="Backoff" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="SSH 失败（认证 / 主机密钥 / 网络）" points="330.95245000000006,374.4 330.95245000000006,466.70000000000005 134.5,466.70000000000005 134.5,607.9 269.2939,607.9 269.2939,619.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Backoff" data-to="Listening" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="退避结束，重新连接" points="294.6014,619.9 294.6014,607.9 298.944,607.9 298.944,478.70000000000005 389.13765,478.70000000000005 389.13765,374.4" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Listening" data-to="Forwarding" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="SSH 握手成功，启动保活" points="447.32285,374.4 447.32285,410.40000000000003 537.5165,410.40000000000003 537.5165,490.70000000000005" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Forwarding" data-to="Backoff" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="远端断开 / 保活超时" points="486.6823333333333,527.6 486.6823333333333,563.6 486.61275,563.6 486.61275,607.9 319.9089,607.9 319.9089,619.9" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Unbound" data-to="Stopped" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="SIGTERM / SIGINT" points="570.0354666666667,221.2 570.0354666666667,386.40000000000003 759.5189999999999,386.40000000000003 759.5189999999999,737.0999999999999 665.7652333333333,737.0999999999999 665.7652333333333,749.0999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Listening" data-to="Stopped" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="SIGTERM / SIGINT" points="505.50805,374.4 505.50805,398.40000000000003 700.0189999999999,398.40000000000003 700.0189999999999,725.0999999999999 648.4832333333333,725.0999999999999 648.4832333333333,749.0999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Backoff" data-to="Stopped" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="SIGTERM / SIGINT" points="294.6014,656.8 294.6014,737.0999999999999 613.9192333333333,737.0999999999999 613.9192333333333,749.0999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Forwarding" data-to="Stopped" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="SIGTERM / SIGINT" points="588.3506666666666,527.6 588.3506666666666,668.8 581.6874,668.8 581.6874,725.0999999999999 631.2012333333332,725.0999999999999 631.2012333333332,749.0999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Stopped" data-to="_end" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="639.8422333333333,785.9999999999999 639.8422333333332,833.9999999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="_start" data-to="Unbound" data-label="进程启动">
+  <rect x="510.7778000000001" y="111" width="65.17" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="543.3628000000001" y="126.15" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">进程启动</text>
+</g>
+<g class="edge-label" data-from="Unbound" data-to="Unbound" data-label="绑定失败，退避后重试">
+  <rect x="320.5548" y="187.60000000000002" width="136.45000000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="388.7798" y="202.75000000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">绑定失败，退避后重试</text>
+</g>
+<g class="edge-label" data-from="Unbound" data-to="Listening" data-label="local_bind 绑定成功">
+  <rect x="360.23025" y="264.2" width="115.66000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="418.06025" y="279.34999999999997" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">local_bind 绑定成功</text>
+</g>
+<g class="edge-label" data-from="Listening" data-to="Backoff" data-label="SSH 失败（认证 / 主机密钥 / 网络）">
+  <rect x="36" y="570.6" width="196.44400000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="134.222" y="585.75" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">SSH 失败（认证 / 主机密钥 / 网络）</text>
+</g>
+<g class="edge-label" data-from="Backoff" data-to="Listening" data-label="退避结束，重新连接">
+  <rect x="236.44400000000005" y="546.6" width="124.57000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="298.72900000000004" y="561.75" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">退避结束，重新连接</text>
+</g>
+<g class="edge-label" data-from="Listening" data-to="Forwarding" data-label="SSH 握手成功，启动保活">
+  <rect x="463.5164999999999" y="417.40000000000003" width="147.736" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="537.3844999999999" y="432.55" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">SSH 握手成功，启动保活</text>
+</g>
+<g class="edge-label" data-from="Forwarding" data-to="Backoff" data-label="远端断开 / 保活超时">
+  <rect x="426.61275" y="570.6" width="119.22400000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="486.22475000000003" y="585.75" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">远端断开 / 保活超时</text>
+</g>
+<g class="edge-label" data-from="Unbound" data-to="Stopped" data-label="SIGTERM / SIGINT">
+  <rect x="707.0189999999999" y="643.5" width="104.37400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="759.2059999999999" y="658.65" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">SIGTERM / SIGINT</text>
+</g>
+<g class="edge-label" data-from="Listening" data-to="Stopped" data-label="SIGTERM / SIGINT">
+  <rect x="647.5189999999999" y="675.8" width="104.37400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="699.7059999999999" y="690.9499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">SIGTERM / SIGINT</text>
+</g>
+<g class="edge-label" data-from="Backoff" data-to="Stopped" data-label="SIGTERM / SIGINT">
+  <rect x="242.1014" y="699.8" width="104.37400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="294.2884" y="714.9499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">SIGTERM / SIGINT</text>
+</g>
+<g class="edge-label" data-from="Forwarding" data-to="Stopped" data-label="SIGTERM / SIGINT">
+  <rect x="529.1874" y="675.8" width="104.37400000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="581.3744" y="690.9499999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">SIGTERM / SIGINT</text>
+</g>
+<g class="node" data-id="Unbound" data-label="未监听 · 绑定重试" data-shape="rounded">
+  <rect x="465.00480000000005" y="184.3" width="157.546" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="543.7778000000001" y="202.75" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">未监听 · 绑定重试</text>
+</g>
+<g class="node" data-id="Listening" data-label="已监听 · 未连接（入站连接立即关闭）" data-shape="rounded">
+  <rect x="272.76725000000005" y="337.5" width="290.926" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="418.23025000000007" y="355.95" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">已监听 · 未连接（入站连接立即关闭）</text>
+</g>
+<g class="node" data-id="Forwarding" data-label="转发中（每条连接一条 direct-tcpip 通道）" data-shape="rounded">
+  <rect x="385.014" y="490.70000000000005" width="305.00499999999994" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="537.5165" y="509.15000000000003" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">转发中（每条连接一条 direct-tcpip 通道）</text>
+</g>
+<g class="node" data-id="Backoff" data-label="退避等待" data-shape="rounded">
+  <rect x="243.9864" y="619.9" width="101.22999999999999" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="294.6014" y="638.35" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">退避等待</text>
+</g>
+<g class="node" data-id="Stopped" data-label="已退出" data-shape="rounded">
+  <rect x="596.6372333333333" y="749.0999999999999" width="86.41" height="36.900000000000006" rx="6" ry="6" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="639.8422333333333" y="767.55" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">已退出</text>
+</g>
+<g class="node" data-id="_start" data-label="" data-shape="state-start">
+  <circle cx="543.7778000000001" cy="54" r="12" fill="var(--_text)" stroke="none" />
+</g>
+<g class="node" data-id="_end" data-label="" data-shape="state-end">
+  <circle cx="639.8422333333332" cy="847.9999999999999" r="12" fill="none" stroke="var(--_text)" stroke-width="1.5" />
+  <circle cx="639.8422333333332" cy="847.9999999999999" r="8" fill="var(--_text)" stroke="none" />
+</g>
+</svg>
