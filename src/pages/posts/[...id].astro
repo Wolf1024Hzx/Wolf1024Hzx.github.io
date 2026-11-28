@@ -164,4 +164,52 @@ const showToc = tocHeadings.length >= 2;
         observer.observe(h);
       });
   })();
+
+  // 代码块一键复制按钮
+  (function () {
+    document.querySelectorAll('.prose pre').forEach(function (pre) {
+      var wrap = document.createElement('div');
+      wrap.className = 'code-block';
+      pre.parentNode.insertBefore(wrap, pre);
+      wrap.appendChild(pre);
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = '复制';
+      btn.setAttribute('aria-label', '复制代码');
+      var timer = null;
+
+      btn.addEventListener('click', function () {
+        var code = pre.querySelector('code');
+        var text = (code ? code.textContent : pre.textContent) || '';
+        var done = function () {
+          btn.textContent = '已复制';
+          btn.classList.add('copied');
+          clearTimeout(timer);
+          timer = setTimeout(function () {
+            btn.textContent = '复制';
+            btn.classList.remove('copied');
+          }, 1500);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            if (document.execCommand('copy')) done();
+          } finally {
+            document.body.removeChild(ta);
+          }
+        }
+      });
+
+      wrap.appendChild(btn);
+    });
+  })();
 </script>
