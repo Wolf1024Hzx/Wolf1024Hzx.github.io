@@ -9,7 +9,7 @@
     "preview": "astro preview"
   },
   "dependencies": {
-    "astro": "^7.4.12"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "pagefind": "^1.6.0"
